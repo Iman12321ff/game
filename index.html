@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Game Ngeselin 5%</title>
+  <title>Game nahan batok</title>
   <style>
     body {
       margin: 0;
@@ -44,7 +44,7 @@
 <body>
 
   <div id="pesan"></div>
-  <button id="btnMenang">CETTT PICIT AKU MN PACAK AWOKAWOK</button>
+  <button id="btnMenang">MAN PCAK CECA AKU</button>
 
   <script>
     const btn = document.getElementById("btnMenang");
@@ -52,7 +52,7 @@
 
     function pindahPosisi() {
       // Peluang kabur: 95%
-      const kabur = Math.random() < 0.95;
+      const kabur = Math.random() < 0.98;
 
       if (kabur) {
         const maxX = window.innerWidth - btn.offsetWidth;
@@ -74,7 +74,7 @@
     btn.addEventListener("mouseenter", pindahPosisi); // untuk desktop
 
     btn.addEventListener("click", () => {
-      pesan.innerHTML = "YA AMPUN KOK BISA DI SENTUH?! 😱 KAMU MENANG!";
+      pesan.innerHTML = "EH BUSSET...YA AMPUN KOK BISA DI SENTUH SIHHHHH?! 😱 KAMU MENANG!";
       btn.style.display = "none";
     });
 
@@ -84,3 +84,4 @@
 
 </body>
 </html>
+
