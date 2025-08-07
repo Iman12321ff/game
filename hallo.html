@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Ngeselin 5%</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ffe6e6, #ffcccc);
+      font-family: sans-serif;
+      overflow: hidden;
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    #btnMenang {
+      position: absolute;
+      padding: 15px 25px;
+      font-size: 18px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    #pesan {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      font-weight: bold;
+      color: green;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="pesan"></div>
+  <button id="btnMenang">CETTT PICIT AKU MN PACAK AWOKAWOK</button>
+
+  <script>
+    const btn = document.getElementById("btnMenang");
+    const pesan = document.getElementById("pesan");
+
+    function pindahPosisi() {
+      // Peluang kabur: 95%
+      const kabur = Math.random() < 0.95;
+
+      if (kabur) {
+        const maxX = window.innerWidth - btn.offsetWidth;
+        const maxY = window.innerHeight - btn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        btn.style.left = randomX + "px";
+        btn.style.top = randomY + "px";
+      } else {
+        // Tidak kabur, tetap di tempat = peluang menang
+        console.log("Beruntung! Tombol diam!");
+      }
+    }
+
+    // Tombol mencoba kabur saat disentuh atau didekati
+    btn.addEventListener("touchstart", pindahPosisi);
+    btn.addEventListener("mouseenter", pindahPosisi); // untuk desktop
+
+    btn.addEventListener("click", () => {
+      pesan.innerHTML = "YA AMPUN KOK BISA DI SENTUH?! 😱 KAMU MENANG!";
+      btn.style.display = "none";
+    });
+
+    // Posisi awal acak
+    window.onload = pindahPosisi;
+  </script>
+
+</body>
+</html>
